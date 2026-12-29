@@ -138,10 +138,10 @@ describe('topological-scheduler (callback)', () => {
         (_item, id, cb) => {
           currentConcurrent++;
           if (currentConcurrent > maxConcurrent) maxConcurrent = currentConcurrent;
-          setTimeout(() => {
+          process.nextTick(() => {
             currentConcurrent--;
             cb(undefined, id);
-          }, 10);
+          });
         },
         { concurrency: 2 },
         (err, _results) => {
@@ -165,10 +165,10 @@ describe('topological-scheduler (callback)', () => {
         (_item, id, cb) => {
           currentConcurrent++;
           if (currentConcurrent > maxConcurrent) maxConcurrent = currentConcurrent;
-          setTimeout(() => {
+          process.nextTick(() => {
             currentConcurrent--;
             cb(undefined, id);
-          }, 5);
+          });
         },
         {},
         (err, _results) => {
@@ -221,9 +221,9 @@ describe('topological-scheduler (callback)', () => {
         graph,
         (_item, id, cb) => {
           order.push(id);
-          setTimeout(() => {
+          process.nextTick(() => {
             cb(undefined, id);
-          }, 5);
+          });
         },
         { concurrency: 2 },
         (err, _results) => {
